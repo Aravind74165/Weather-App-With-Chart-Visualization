@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <!-- Google Font  -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="Assets/Font-awesome/css/all.min.css">
+
+    <!-- Chart.js  -->
+    <script src="Assets/chart-js/chart.umd.min.js"></script>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- LEFT PART -->
+        <div class="left-section">
+
+            <div class="input-container">
+                <input type="text" class="city-input" placeholder="Enter City Name">
+                <button class="search-button">Search</button>
+            </div>
+            <div class="autocomplete-container">
+                <ul id="citySuggestions"></ul>
+            </div>
+
+            <div class="current-location">
+                <img src="Assets/location.png" class="location-icon" alt="location">
+                <span id="locationText"></span>
+            </div>
+
+            <div class="current-date">
+                <span class="date-pill">
+                    📅 <span id="dateText">-- -- ----</span>
+                </span>
+                <span id="timeText">🕒 --:--:--</span>
+            </div>
+
+            <div class="sun-details">
+
+                <div class="sun-arc">
+                    <div class="sunrise">
+                        🌅 <span class="sunrise-time">--:--</span>
+                    </div>
+
+                    <div class="arc">
+
+                        <svg class="sun-path" viewBox="0 0 220 110">
+
+                            <!-- dotted full path -->
+                            <path id="fullPath" d="M10 100 A100 100 0 0 1 210 100" fill="none"
+                                stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-dasharray="6 6" />
+                            <!-- yellow progress -->
+                            <path id="progressPath" d="M10 100 A100 100 0 0 1 210 100" fill="none" stroke="#ffd54f"
+                                stroke-width="3" stroke-dasharray="0 1000" />
+
+                        </svg>
+
+                        <img src="Assets/Weather/clear.svg" class="sun" />
+                        <div class="sun-tooltip" id="sunTooltip"></div>
+
+                    </div>
+
+                    <div class="sunset">
+                        🌇 <span class="sunset-time">--:--</span>
+                    </div>
+
+                </div>
+
+                <div class="sun-info">
+                    <div><span class="feelsLike">-- °C</span><br>Feels like</div>
+                    <div><span class="humidityVal">-- %</span><br>Humidity</div>
+                    <div><span class="windVal">-- m/s</span><br>Wind</div>
+                    <div><span class="pressureVal">-- hPa</span><br>Pressure</div>
+                </div>
+
+            </div>
+
+            <div class="condition-cards">
+                <div class="condition-item card-btn" data-type="temp">Temperature <span>-- °C</span></div>
+                <div class="condition-item card-btn" data-type="humidity">Humidity <span>-- </span></div>
+                <div class="condition-item card-btn" data-type="wind">Wind <span>-- m/s</span></div>
+                <div class="condition-item card-btn" data-type="pressure">Pressure <span>-- hPa</span></div>
+                <div class="condition-item card-btn" data-type="feels_like">Feels Like <span>-- °C</span></div>
+                <div class="condition-item card-btn" data-type="visibility">Visibility <span>-- km</span></div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT PART -->
+        <div class="right-section">
+
+            <div class="chart-container">
+                <canvas id="weatherChart"></canvas>
+            </div>
+
+            <div class="forecast-items-container">
+                <div class="forecast-item">--<br><img src="Assets/Weather/clouds.svg"><br>-- °C</div>
+                <div class="forecast-item">--<br><img src="Assets/Weather/clouds.svg"><br>-- °C</div>
+                <div class="forecast-item">--<br><img src="Assets/Weather/rain.svg"><br>-- °C</div>
+                <div class="forecast-item">--<br><img src="Assets/Weather/snow.svg"><br>-- °C</div>
+                <div class="forecast-item">--<br><img src="Assets/Weather/clear.svg"><br>-- °C</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= WELCOME POPUP ================= -->
+    <div class="welcome-popup" id="welcomePopup">
+        <div class="welcome-box">
+            <p id="typingText"></p>
+            <button id="startWeather">Get My Weather</button>
+        </div>
+    </div>
+
+
+    <!-- External JS -->
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
